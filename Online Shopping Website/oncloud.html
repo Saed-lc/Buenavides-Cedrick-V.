@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>On Cloud Shoes</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        
+        .images {
+            flex: 1;
+        }
+
+        .image-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 10px;
+        }
+
+        .image-slider img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            scroll-snap-align: center;
+            flex-shrink: 0;
+        }
+
+        .image-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .details {
+            flex: 1;
+        }
+
+        .price {
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: gray;
+        }
+
+        /* Tabs */
+        .tabs {
+            margin-top: 20px;
+        }
+
+        .tab-btn {
+            padding: 10px;
+            cursor: pointer;
+            border: none;
+            background: lightgray;
+        }
+
+        .tab-btn.active {
+            background: black;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Product Images -->
+    <div class="images">
+        <div class="image-slider">
+            <img src="oncloud1.jpg">
+            <img src="oncloud2.jpg">
+            <img src="oncloud3.jpg">
+        </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="details">
+        <h2>On Cloud Running Shoes</h2>
+        <p class="price">₱6,990</p>
+        <p class="desc">
+            Lightweight and comfortable On Cloud shoes designed for everyday running and walking.
+        </p>
+
+        <!-- Size -->
+        <label>Size:</label>
+        <select>
+            <option>7</option>
+            <option>8</option>
+            <option>9</option>
+            <option>10</option>
+        </select>
+
+        <!-- Quantity -->
+        <label>Quantity:</label>
+        <input type="number" value="1" min="1">
+
+        <!-- Button -->
+        <button>Add to Cart</button>
+    </div>
+
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+    <button class="tab-btn active" onclick="showTab('desc')">Description</button>
+    <button class="tab-btn" onclick="showTab('reviews')">Reviews</button>
+</div>
+
+<div id="desc" class="tab-content active">
+    <p>
+        On Cloud shoes provide soft cushioning, breathable materials, and modern design.
+        Perfect for sports and casual wear.
+    </p>
+</div>
+
+<div id="reviews" class="tab-content">
+    <p>⭐⭐⭐⭐☆ - Very comfortable and stylish!</p>
+</div>
+
+<script>
+function showTab(tabId) {
+    let contents = document.querySelectorAll(".tab-content");
+    let buttons = document.querySelectorAll(".tab-btn");
+
+    contents.forEach(c => c.classList.remove("active"));
+    buttons.forEach(b => b.classList.remove("active"));
+
+    document.getElementById(tabId).classList.add("active");
+    event.target.classList.add("active");
+}
+</script>
+
+</body>
+</html>
